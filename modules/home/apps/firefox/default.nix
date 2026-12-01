@@ -126,7 +126,6 @@
             dearrow
             facebook-container
             firefox-color
-            indie-wiki-buddy
             libredirect
             private-relay
             refined-github
@@ -216,7 +215,10 @@
           ];
           "7esoorv3@alefvanoon.anonaddy.me" = {
             # libredirect settings
-            settings = lib.importJSON ./libredirect-settings.json;
+            settings = {
+              pingCache = { };
+              options = lib.importJSON ./libredirect-settings.json;
+            };
             permissions = [
               "webRequest"
               "webRequestBlocking"
@@ -313,19 +315,6 @@
               "https://*.reddit.com/r/uBlockOrigin/*"
             ];
           };
-          # Indie Wiki Buddy
-          "{cb31ec5d-c49a-4e5a-b240-16c767444f62}".permissions = [
-            "storage"
-            "alarms"
-            "webRequest"
-            "notifications"
-            "scripting"
-            "https://*.fandom.com/*"
-            "https://*.fextralife.com/*"
-            "https://*.neoseeker.com/*"
-            "https://breezewiki.com/*"
-            "https://www.google.com/search*"
-          ];
         };
       };
     };
