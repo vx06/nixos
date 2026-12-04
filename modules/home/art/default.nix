@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
   home.packages = with pkgs; [
     # TODO: flake or own pkg for elegoo slicer
@@ -9,6 +9,9 @@
     #    enableEGL = false;
     #  };
     #})
+    (inputs.elegoo-slicer.packages.${pkgs.stdenv.hostPlatform.system}.default.override { 
+      withNvidiaGLWorkaround = true;
+    })
     blender
     shotcut
   ];

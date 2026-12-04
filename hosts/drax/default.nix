@@ -16,10 +16,10 @@
     networkmanager-openvpn
   ];
 
-  # steam local game transfer
+  # steam local game transfer and printer discovery
   networking.firewall = {
     allowedTCPPorts = [ 27040 ];
-    allowedUDPPorts = [ 27031 27032 27033 27034 27035 27036 ];
+    allowedUDPPorts = [ 27031 27032 27033 27034 27035 27036 52700 ];
   };
 
   boot.loader.grub = {
