@@ -24,7 +24,7 @@
       lspServers.nushell = {
         args = [ "--lsp" ];
         command = lib.getExe pkgs.nushell;
-        extensionsToLanguage.".nu" = "nushell";
+        extensionToLanguage.".nu" = "nushell";
       };
 
       settings = {
