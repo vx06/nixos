@@ -2,6 +2,6 @@
 {
   programs.starship = {
     enable = true;
-    # TODO settings
+    presets = [ "bracketed-segments" ];
   };
 }

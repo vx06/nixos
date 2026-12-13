@@ -38,6 +38,35 @@
       url = "github:vx06/ElegooSlicer-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Claude related inputs
+    andrej-karpathy-skills = {
+      url = "github:multica-ai/andrej-karpathy-skills";
+      flake = false;
+    };
+    avoid-ai-writing = {
+      url = "github:conorbronsdon/avoid-ai-writing";
+      flake = false;
+    };
+    caveman = {
+      url = "github:JuliusBrussee/caveman";
+      flake = false;
+    };
+    cc-safety-net = {
+      url = "github:kenryu42/cc-safety-net";
+      flake = false;
+    };
+    claude-plugins-official = {
+      url = "github:anthropics/claude-plugins-official";
+      flake = false;
+    };
+    ponytail = {
+      url = "github:DietrichGebert/ponytail";
+      flake = false;
+    };
+    superpowers = {
+      url = "github:obra/superpowers";
+      flake = false;
+    };
   };
 
   outputs =

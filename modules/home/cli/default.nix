@@ -12,5 +12,6 @@
     ./atuin.nix
     ./tools.nix
     ./yazi.nix
+    ./claude-code.nix
   ];
 }
