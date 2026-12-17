@@ -16,12 +16,35 @@
     networkmanager-openvpn
   ];
 
+  # simplex chat
+  networking.firewall.allowedTCPPorts = [ 35000 ];
+
   boot.loader.grub = {
     enable = true;
     device = "/dev/nvme0n1";
   };
   boot.kernelPackages = pkgs.linuxPackages_zen;
   boot.plymouth.enable = true;
+
+# TODO: check out bootvine after reinstall
+#  fonts.packages = lib.optional (
+#        with config.services; bootvine.enable && kmscon.enable
+#      ) pkgs.nerd-fonts.jetbrains-mono;
+#
+#      services = {
+#        bootvine.enable = true;
+#
+#        # NOTE: Changing the palette here affects bootvine too
+#        kmscon = {
+#          enable = true;
+#          useXkbConfig = true;
+#          config = {
+#            hwaccel = config.hardware.graphics.enable;
+#            libseat = true;
+#            font-name = "JetBrainsMono Nerd Font Mono";
+#          };
+#        };
+#      };
 
   home-manager = {
     useGlobalPkgs = true;

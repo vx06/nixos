@@ -14,6 +14,8 @@
       enable = true;
       enableMcpIntegration = true;
 
+      mutableSettings = true; # for switching effort level
+
       # Plugin hooks/skills shell out to node.
       package = pkgs.claude-code.overrideAttrs (old: {
         postInstall = (old.postInstall or "") + ''
@@ -31,7 +33,6 @@
         model = "claude-opus-5-5";
         theme = "dark-ansi";
         outputStyle = "Concise";
-        effortLevel = "high";
 
         enabledPlugins = {
           "claude-code-setup@official" = true;
@@ -67,5 +68,7 @@
           ;
       };
     };
+    # noctalia claude code widget
+    jq.enable = true;
   };
 }

@@ -2,11 +2,11 @@
 
 **some of the todos**:
 
-- [ ] neovim (finally)
-- [ ] yazi configuration
-- [ ] seperate `modules/home/cli/tools.nix` pkgs to categorized modules, e.g. messaging apps, 3d, ...
-- [ ] more software
-- [ ] ...
+- [ ] neovim
+- [ ] yazi configuration (copy pasta from @KP64)
+- [ ] noctalia plugins: homeassistant, opnsense, beszel, superproductivity, modern clock, ssh launcher, claude code usage, razer control
+- [ ] switch to umbriel compositor and noctalia greeter?
+- [ ] facter, disko
 
 - for drax host reinstall: facter hardware configuration, disko fs management
 - check bios if csm is enabled
@@ -18,4 +18,4 @@
 - create host file and import hardware conf
 - prismlauncher currently requires SDL_VIDEO_DRIVER=wayland as env variable, have to look into that later
 
-nix channel is unstable, like my mental health
+running nixos unstable

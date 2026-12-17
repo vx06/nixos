@@ -26,6 +26,8 @@
           ];
           center = [ "workspaces" ];
           end = [
+            "redxtech/super-productivity:next-task"
+            "jrohland/claudecode:pill"
             "clipboard"
             "andrewdems/vpn-manager:bar"
             "network"
@@ -46,25 +48,27 @@
             "wallpaper"
             "group:g1"
             "clock"
-            "thepunkoff/pomodoro:widget"
             "media"
           ];
         };
       };
       shell = {
         offline_mode = false;
-        launch_apps_as_systemd_service = true;
-        font-family = "JetBrainsMono NF";
+        launch_apps_as_systemd_services = true;
+        font_family = "JetBrainsMono NF";
         animation = {
           enabled = true;
           speed = 1.5;
         };
         panel = {
           transparency_mode = "glass";
-          launcher_placement = "centered";
+          launcher_placement = "floating";
           open_near_click_control_center = true;
           open_near_click_launcher = true;
         };
+      };
+      audio = {
+        enable_overdrive = true;
       };
       idle = {
         behavior = {
@@ -97,8 +101,10 @@
       };
       plugins = {
         enabled = [
-          "thepunkoff/pomodoro"
           "andrewdems/vpn-manager"
+          "redxtech/super-productivity"
+          "cleboost/ssh-launcher"
+          "jrohland/claudecode"
         ];
         source = [
           {
@@ -116,11 +122,14 @@
         ];
       };
       plugin_settings = {
-        "thepunkoff/pomodoro" = {
-          work-duration = 50;
-          short-break-duration = 10;
-          long-break-duration = 30;
-          sessions-before-long-break = 3;
+        "redxtech/super-productivity" = {
+          auto_start = true;
+          rest_token_file = ./superproductivity_token;
+        };
+        "jrohland/claudecode" = {
+          refresh_interval = 3;
+          currency = "eur";
+          pill_metric = "both";
         };
       };
       location = {
