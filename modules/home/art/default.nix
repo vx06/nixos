@@ -9,7 +9,7 @@
     #    enableEGL = false;
     #  };
     #})
-    (inputs.elegoo-slicer.packages.${pkgs.stdenv.hostPlatform.system}.default.override { 
+    (inputs.elegoo-slicer.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
       withNvidiaGLWorkaround = true;
     })
     blender

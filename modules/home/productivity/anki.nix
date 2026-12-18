@@ -1,7 +1,7 @@
 { config, ... }:
-let 
+let
   sopsFile = ../../../secrets/anki.yaml;
-in 
+in
 {
   sops.secrets = {
     "anki/user" = { inherit sopsFile; };

@@ -1,4 +1,9 @@
-{ inputs, pkgs, lib, ... }:
+{
+  inputs,
+  pkgs,
+  lib,
+  ...
+}:
 {
   imports = [
     ./hardware-configuration.nix
@@ -26,25 +31,25 @@
   boot.kernelPackages = pkgs.linuxPackages_zen;
   boot.plymouth.enable = true;
 
-# TODO: check out bootvine after reinstall
-#  fonts.packages = lib.optional (
-#        with config.services; bootvine.enable && kmscon.enable
-#      ) pkgs.nerd-fonts.jetbrains-mono;
-#
-#      services = {
-#        bootvine.enable = true;
-#
-#        # NOTE: Changing the palette here affects bootvine too
-#        kmscon = {
-#          enable = true;
-#          useXkbConfig = true;
-#          config = {
-#            hwaccel = config.hardware.graphics.enable;
-#            libseat = true;
-#            font-name = "JetBrainsMono Nerd Font Mono";
-#          };
-#        };
-#      };
+  # TODO: check out bootvine after reinstall
+  #  fonts.packages = lib.optional (
+  #        with config.services; bootvine.enable && kmscon.enable
+  #      ) pkgs.nerd-fonts.jetbrains-mono;
+  #
+  #      services = {
+  #        bootvine.enable = true;
+  #
+  #        # NOTE: Changing the palette here affects bootvine too
+  #        kmscon = {
+  #          enable = true;
+  #          useXkbConfig = true;
+  #          config = {
+  #            hwaccel = config.hardware.graphics.enable;
+  #            libseat = true;
+  #            font-name = "JetBrainsMono Nerd Font Mono";
+  #          };
+  #        };
+  #      };
 
   home-manager = {
     useGlobalPkgs = true;
@@ -69,8 +74,6 @@
       inherit inputs;
     };
   };
-
-
 
   system.stateVersion = "26.05";
 }

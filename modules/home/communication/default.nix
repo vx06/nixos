@@ -9,5 +9,5 @@
     simplex-chat-desktop
     # mumble # 1.5.915 failed to build
   ];
-  
+
 }
