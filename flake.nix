@@ -34,6 +34,11 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # `cachix` branch: latest commit with binaries on noctalia.cachix.org.
+    # No nixpkgs follows, or the cached store paths would not match.
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
+    # No nixpkgs follows: nixvim is tested against its own pinned nixpkgs
+    nixvim.url = "github:nix-community/nixvim";
     elegoo-slicer = {
       url = "github:vx06/ElegooSlicer-flake";
       inputs.nixpkgs.follows = "nixpkgs";
