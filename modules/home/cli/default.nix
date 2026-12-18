@@ -7,6 +7,7 @@
     ./git.nix
     ./kitty.nix
     ./helix.nix
+    ./nixvim
     ./fastfetch.nix
     ./direnv.nix
     ./atuin.nix

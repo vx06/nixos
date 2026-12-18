@@ -1,35 +1,25 @@
-_:
-{
-  # niri monitor config overwrite
-  wayland.windowManager.niri = {
-    settings = {
-      _children = [
-        { 
-          output = { 
-            _args = ["DP-1"];
-            mode = "1920x1080@165";
-            scale = 1;
-            position._props = {
-              x = 1080;
-              y = 420;
-            }; 
-          }; 
-        }
-        { 
-          output = { 
-            _args = ["HDMI-A-1"];
-            mode = "1920x1080@60";
-            scale = 1; 
-            transform = "90"; 
-            position._props = {
-              x = 0;
-              y = 0;
-            };
-          }; 
-        }
+_: {
+  # umbriel monitor config overwrite
+  programs.umbriel.settings.output = {
+    DP-1 = {
+      mode = "1920x1080@165";
+      position = [
+        1080
+        420
+      ];
+      focus_at_startup = true;
+    };
+    HDMI-A-1 = {
+      mode = "1920x1080@60";
+      transform = "90";
+      position = [
+        0
+        0
       ];
     };
   };
+  # X11 games enumerate resolutions from the primary monitor
+  programs.umbriel.settings.general.xwayland_primary_output = "DP-1";
 
   programs.noctalia.settings.bar.default.monitor = {
     dp1 = {

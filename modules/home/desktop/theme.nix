@@ -13,7 +13,7 @@
     vscode.profiles.default.enable = true;
     anki.enable = true;
     cursors = {
-      enable = config.wayland.windowManager.niri.enable;
+      enable = config.programs.umbriel.enable;
       accent = "dark";
     };
   };

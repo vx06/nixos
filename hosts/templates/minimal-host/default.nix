@@ -16,7 +16,7 @@
     ./hardware-configuration.nix
     ../../common
     # Select optional NixOS modules as needed:
-    # ../../modules/nixos/desktop/niri.nix
+    # ../../modules/nixos/desktop/umbriel.nix
     # ../../modules/nixos/desktop/sddm.nix
     # ../../modules/nixos/hardware/bluetooth.nix
     # ../../modules/nixos/hardware/power.nix

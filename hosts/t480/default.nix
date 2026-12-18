@@ -3,7 +3,7 @@
   imports = [
     ./hardware-configuration.nix
     ../common
-    ../../modules/nixos/desktop/niri.nix
+    ../../modules/nixos/desktop/umbriel.nix
     ../../modules/nixos/desktop/sddm.nix
     ../../modules/nixos/hardware/bluetooth.nix
     ../../modules/nixos/hardware/power.nix
