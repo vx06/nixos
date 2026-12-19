@@ -5,7 +5,6 @@ _: {
     ./shell/zoxide.nix
     ./git.nix
     ./kitty.nix
-    ./helix.nix
     ./nixvim
     ./fastfetch.nix
     ./direnv.nix
