@@ -12,14 +12,57 @@
         settings.open_for_directories = true;
       };
 
-      # Fuzzy finder (television). In the picker: <CR> open, <C-q> send to quickfix list
-      tv = {
+      # File tree sidebar, toggled with <leader>e. Inside the tree:
+      #   <CR> open          <C-v>/<C-x> open in vertical/horizontal split   <C-t> open in tab
+      #   a create (end with / for a directory)   d delete   r rename
+      #   x cut  c copy  p paste   H toggle dotfiles   I toggle git-ignored
+      #   -  go up a directory     R refresh          g? show all keys    q close
+      nvim-tree = {
         enable = true;
         settings = {
-          global_keybindings.channels = "<leader>tv"; # pick any tv channel
-          channels = {
-            files.keybinding = "<leader>ff"; # find files
-            text.keybinding = "<leader>fg"; # live grep
+          hijack_directories.enable = false; # yazi opens directories
+          update_focused_file.enable = true; # highlight the current file in the tree
+        };
+      };
+
+      # Fuzzy finder; keymaps below. In the picker:
+      #   <C-n>/<C-p> next/previous   <CR> open   <C-x>/<C-v> open in split/vsplit
+      #   <C-t> open in tab   <C-q> send all to quickfix   <C-u>/<C-d> scroll preview
+      #   <C-/> (insert) or ? (normal) show all keys   <Esc> normal mode, <Esc> again closes
+      telescope = {
+        enable = true;
+        extensions = {
+          fzf-native.enable = true; # faster sorting, fzf syntax: 'exact ^prefix suffix$ !not
+          ui-select.enable = true; # use telescope for vim.ui.select, e.g. code actions
+        };
+        keymaps = {
+          "<leader>ff" = {
+            action = "find_files";
+            options.desc = "Find files";
+          };
+          "<leader>fg" = {
+            action = "live_grep";
+            options.desc = "Grep in files";
+          };
+          "<leader>fb" = {
+            action = "buffers";
+            options.desc = "Find open buffers";
+          };
+          "<leader>fh" = {
+            action = "help_tags";
+            options.desc = "Search help";
+          };
+          "<leader>fr" = {
+            action = "oldfiles";
+            options.desc = "Recent files";
+          };
+          "<leader>fk" = {
+            action = "keymaps";
+            options.desc = "Search keymaps";
+          };
+          "<leader>fd" = {
+            action = "diagnostics";
+            options.desc = "Search diagnostics";
           };
         };
       };
@@ -27,7 +70,18 @@
       flash.enable = true;
     };
 
+    dependencies = {
+      ripgrep.enable = true; # live_grep
+      fd.enable = true; # find_files: fast, respects .gitignore
+    };
+
     keymaps = [
+      {
+        mode = "n";
+        key = "<leader>e";
+        action = "<cmd>NvimTreeToggle<cr>";
+        options.desc = "Toggle file tree";
+      }
       {
         mode = [
           "n"

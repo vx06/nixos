@@ -12,6 +12,7 @@
     ./git.nix
     ./lsp.nix
     ./writing.nix
+    ./ui.nix
   ];
 
   programs.nixvim = {
@@ -24,7 +25,10 @@
 
     colorschemes.catppuccin = {
       enable = true;
-      settings.flavour = config.catppuccin.flavor;
+      settings = {
+        flavour = config.catppuccin.flavor;
+        integrations.noice = true; # not in catppuccin's default integrations
+      };
     };
 
     globals = {

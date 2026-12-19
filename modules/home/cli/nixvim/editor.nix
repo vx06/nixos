@@ -62,13 +62,30 @@
               inherit group;
             })
             {
+              b = "Buffers";
               c = "Code";
               f = "Find";
               g = "Git";
               h = "Git hunks";
               m = "Markup preview";
-              t = "Toggle / Television";
+              t = "Toggle";
             };
+      };
+
+      # Habit coach: pressing h/j/k/l/+/gj/gk/<CR> more than 3 times within 1s shows a
+      # hint, and so do clumsy patterns, e.g. `$a` suggests `A`, `d$` suggests `D`.
+      # Hint mode never blocks a key. :Hardtime report lists your most frequent hints.
+      hardtime = {
+        enable = true;
+        settings = {
+          restriction_mode = "hint";
+          disable_mouse = false;
+          # Arrow keys are blocked by default; false allows them. Raw Lua because
+          # nixvim drops empty lists, the documented way to allow a key.
+          disabled_keys.__raw = ''
+            { ["<Up>"] = false, ["<Down>"] = false, ["<Left>"] = false, ["<Right>"] = false }
+          '';
+        };
       };
 
       lualine.enable = true;
@@ -90,19 +107,19 @@
                 icon = " ";
                 key = "f";
                 desc = "Find file";
-                action = ":lua require('tv').tv_channel('files')";
+                action = ":Telescope find_files";
               }
               {
                 icon = " ";
                 key = "g";
                 desc = "Find text";
-                action = ":lua require('tv').tv_channel('text')";
+                action = ":Telescope live_grep";
               }
               {
                 icon = " ";
                 key = "r";
                 desc = "Recent files";
-                action = ":lua Snacks.dashboard.pick('oldfiles')";
+                action = ":Telescope oldfiles";
               }
               {
                 icon = "󰇥 ";
