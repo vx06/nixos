@@ -1,9 +1,5 @@
 { pkgs, inputs, ... }:
 {
-  imports = [
-    ./spicetify.nix
-  ];
-
   home.packages = with pkgs; [
     jellyfin-desktop
     feishin
@@ -11,5 +7,4 @@
   ];
 
   programs.mpv.enable = true;
-  programs.prismlauncher.enable = true;
 }

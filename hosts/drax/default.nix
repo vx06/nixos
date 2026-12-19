@@ -1,7 +1,6 @@
 {
   inputs,
   pkgs,
-  lib,
   ...
 }:
 {
@@ -15,21 +14,24 @@
     inputs.home-manager.nixosModules.home-manager
   ];
 
-  networking.hostName = "drax";
-  networking.networkmanager.enable = true;
-  networking.networkmanager.plugins = with pkgs; [
-    networkmanager-openvpn
-  ];
-
-  # simplex chat
-  networking.firewall.allowedTCPPorts = [ 35000 ];
-
-  boot.loader.grub = {
-    enable = true;
-    device = "/dev/nvme0n1";
+  networking = {
+    hostName = "drax";
+    networkmanager = {
+      enable = true;
+      plugins = with pkgs; [
+        networkmanager-openvpn
+      ];
+    };
   };
-  boot.kernelPackages = pkgs.linuxPackages_zen;
-  boot.plymouth.enable = true;
+
+  boot = {
+    loader.grub = {
+      enable = true;
+      device = "/dev/nvme0n1";
+    };
+    kernelPackages = pkgs.linuxPackages_zen;
+    plymouth.enable = true;
+  };
 
   # TODO: check out bootvine after reinstall
   #  fonts.packages = lib.optional (

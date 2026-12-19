@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   imports = [
     ./desktop/umbriel.nix
     ./desktop/sddm.nix

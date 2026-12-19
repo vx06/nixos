@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   programs.obsidian = {
     enable = true;
     vaults = {

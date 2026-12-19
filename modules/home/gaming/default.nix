@@ -1,10 +1,3 @@
-{ pkgs, ... }:
-{
-  #imports = [
-  #
-  #]
-
-  home.packages = with pkgs; [
-    dolphin-emu
-  ];
+_: {
+  programs.prismlauncher.enable = true;
 }

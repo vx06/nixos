@@ -1,8 +1,4 @@
-{
-  inputs,
-  ...
-}:
-{
+_: {
   home = {
     username = "vx";
     homeDirectory = "/home/vx";

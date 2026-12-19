@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   imports = [
     ./shell/nushell.nix
     ./shell/starship.nix

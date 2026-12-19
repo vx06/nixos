@@ -1,5 +1,4 @@
-{ config, lib, ... }:
-{
+_: {
   services.xserver.videoDrivers = [ "nvidia" ];
 
   hardware = {

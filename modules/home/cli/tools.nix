@@ -26,19 +26,19 @@
     dive
   ];
 
-  programs.bat.enable = true;
-  programs.btop.enable = true;
-  programs.fd.enable = true;
-  programs.lsd.enable = true;
-  programs.skim.enable = true;
-  programs.ripgrep.enable = true;
-
-  programs.nh = {
-    enable = true;
-    clean.enable = true;
-    flake = "${config.home.homeDirectory}/config";
+  programs = {
+    bat.enable = true;
+    btop.enable = true;
+    fd.enable = true;
+    lsd.enable = true;
+    skim.enable = true;
+    ripgrep.enable = true;
+    nh = {
+      enable = true;
+      clean.enable = true;
+      flake = "${config.home.homeDirectory}/config";
+    };
+    nix-index-database.comma.enable = true;
   };
-
-  programs.nix-index-database.comma.enable = true;
   services.playerctld.enable = true;
 }

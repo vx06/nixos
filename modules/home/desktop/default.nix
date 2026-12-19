@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   imports = [
     ./theme.nix
     ./noctalia.nix
