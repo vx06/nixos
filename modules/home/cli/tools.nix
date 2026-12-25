@@ -27,8 +27,17 @@
   ];
 
   programs = {
-    bat.enable = true;
-    btop.enable = true;
+    bat = {
+      enable = true;
+      config.theme = "ansi"; # terminal colors, so it follows the noctalia palette
+    };
+    btop = {
+      enable = true;
+      settings = {
+        color_theme = "noctalia"; # rendered by noctalia (modules/home/desktop/theme)
+        theme_background = false; # keep kitty's translucent background
+      };
+    };
     fd.enable = true;
     lsd.enable = true;
     skim.enable = true;

@@ -20,7 +20,6 @@
       bufferline = {
         enable = true;
         settings = {
-          highlights.__raw = "require('catppuccin.special.bufferline').get_theme()";
           options = {
             diagnostics = "nvim_lsp"; # error/warning counts on each tab
             # closing a tab keeps the window layout (default :bdelete also closes the split)

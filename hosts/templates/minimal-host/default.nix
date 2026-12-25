@@ -17,7 +17,7 @@
     ../../common
     # Select optional NixOS modules as needed:
     # ../../modules/nixos/desktop/umbriel.nix
-    # ../../modules/nixos/desktop/sddm.nix
+    # ../../modules/nixos/desktop/noctalia-greeter.nix
     # ../../modules/nixos/hardware/bluetooth.nix
     # ../../modules/nixos/hardware/power.nix
     # ../../modules/nixos/services/printing.nix

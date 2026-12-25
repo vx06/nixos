@@ -4,11 +4,7 @@
     enable = true;
     systemd.enable = true;
     settings = {
-      theme = {
-        builtin = "Catppuccin";
-        source = "community";
-        community_palette = "Catppuccin Lavender"; # = mocha
-      };
+      # theme: see ./theme
       bar = {
         default = {
           capsule_group = [
@@ -55,6 +51,9 @@
       shell = {
         offline_mode = false;
         launch_apps_as_systemd_services = true;
+        # TODO: enable passwordless auth for greeter sync
+        greeter_sync.auto_sync = true;
+        polkit_agent = true;
         font_family = "JetBrainsMono NF";
         animation = {
           enabled = true;

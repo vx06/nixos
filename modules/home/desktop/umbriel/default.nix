@@ -6,9 +6,6 @@
 }:
 let
   cursor = config.home.pointerCursor;
-  palette =
-    (lib.importJSON "${config.catppuccin.sources.palette}/palette.json")
-    .${config.catppuccin.flavor}.colors;
 in
 {
   imports = [
@@ -30,10 +27,9 @@ in
         shadow.softness = 20;
       };
 
-      colors.border = {
-        focused = palette.overlay2.hex;
-        unfocused = palette.crust.hex;
-      };
+      # Border, tab and title bar colors rendered by noctalia from its palette (../theme).
+      # Colors set in this file would win: the including file is applied last.
+      include.optional.files = [ "noctalia.toml" ];
 
       layout.extent_presets = [
         0.33333
@@ -54,10 +50,6 @@ in
       };
 
       window_rule = [
-        {
-          match.app_id = "^firefox$";
-          default_maximize = true;
-        }
         {
           match.title = "^(Picture-in-Picture|Picture in picture)$";
           default_floating = true;

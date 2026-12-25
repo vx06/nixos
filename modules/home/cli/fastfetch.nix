@@ -163,10 +163,10 @@
         }
 
         {
-          type = "custom";
+          type = "command";
           key = "└ └ Theme";
           keyColor = "blue";
-          format = "Catppuccin Mocha";
+          text = "noctalia msg color-scheme-get"; # prints "<source> <name>"
         }
 
         {

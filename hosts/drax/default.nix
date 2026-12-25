@@ -6,6 +6,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./fluxer
     ../common
     ../../modules/nixos
     ../../modules/nixos/hardware/nvidia.nix
@@ -23,6 +24,9 @@
       ];
     };
   };
+
+  # Login screen on the main monitor only
+  services.displayManager.noctalia-greeter.settings.output.name = "DP-1";
 
   boot = {
     loader.grub = {
