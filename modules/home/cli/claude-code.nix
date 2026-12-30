@@ -24,7 +24,16 @@
       # Plugin hooks/skills shell out to node.
       package = pkgs.claude-code.overrideAttrs (old: {
         postInstall = (old.postInstall or "") + ''
-          wrapProgram $out/bin/claude --prefix PATH : ${lib.makeBinPath [ pkgs.nodejs ]}
+          wrapProgram $out/bin/claude --prefix PATH : ${
+            lib.makeBinPath (
+              with pkgs;
+              [
+                nodejs
+                bubblewrap
+                socat
+              ]
+            )
+          }
         '';
       });
 
@@ -35,9 +44,17 @@
       };
 
       settings = {
-        model = "claude-opus-5-5";
+        model = "claude-opus-5-6";
         theme = "dark-ansi";
         outputStyle = "Concise";
+
+        sandbox = {
+          enabled = true;
+          failIfUnabailable = true;
+          allowUnsandboxedCommands = false;
+          autoAllowBashIfSandboxed = true;
+          credentials.preset = "standard";
+        };
 
         enabledPlugins = {
           "claude-code-setup@official" = true;
@@ -49,6 +66,33 @@
           "fact-check@avoid-ai-writing" = true;
           "caveman@caveman" = true;
           "superpowers@superpowers" = true;
+          "ecc@ecc" = true;
+        };
+
+        permissions = {
+          disableBypassPermissionsMode = "disable";
+          blockWritesOutsideWorkingDirectories = true;
+          ask = [
+            "mcp__plugin_hm_nushell__evaluate"
+          ];
+          deny = [
+            "Read(~/.ssh/**)"
+            "Read(~/.gnupg/**)"
+            "Read(~/.config/sops/**)"
+            "Read(//run/secrets/**)"
+            # Planted .git hooks/config would run unsandboxed on the next git call; Claude can't commit.
+            # Blocks the file tools and, via sandbox denyWrite, Bash; other repos' .git is outside the writable cwd.
+            "Edit(.git/**)"
+          ];
+        };
+
+        env = {
+          CLAUDE_CODE_SUBPROCESS_ENV_SCRUB = "1";
+          CLAUDE_CODE_ENABLE_AWAY_SUMMARY = lib.boolToString true;
+          CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY = lib.boolToString true;
+          DISABLE_FEEDBACK_COMMAND = lib.boolToString true;
+          DISABLE_NON_ESSENTIAL_MODEL_CALLS = lib.boolToString true;
+          CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = lib.boolToString true;
         };
 
         attribution = {
@@ -70,6 +114,7 @@
           caveman
           ponytail
           superpowers
+          ecc
           ;
       };
     };

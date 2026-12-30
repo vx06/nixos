@@ -34,6 +34,14 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    microvm = {
+      url = "github:microvm-nix/microvm.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    disko = {
+      url = "github:nix-community/disko/latest";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # `cachix` branch: latest commit with binaries on noctalia.cachix.org.
     # No nixpkgs follows, or the cached store paths would not match.
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
@@ -72,6 +80,10 @@
       url = "github:obra/superpowers";
       flake = false;
     };
+    ecc = {
+      url = "github:affaan-m/ECC";
+      flake = false;
+    };
   };
 
   outputs =
@@ -95,6 +107,12 @@
           specialArgs = { inherit inputs; };
           modules = [
             ./hosts/drax
+          ];
+        };
+        "legion" = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./hosts/legion
           ];
         };
       };

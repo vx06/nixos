@@ -1,6 +1,6 @@
 _: {
   imports = [
-    ./theme.nix
+    ./theme
     ./noctalia.nix
     ./umbriel
   ];

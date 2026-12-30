@@ -17,7 +17,10 @@ in
     enable = true;
     settings = {
       # noctalia starts through its systemd service, so no autostart needed
-      general.show_cheatsheet = false;
+      general = {
+        xwayland = false;
+        show_cheatsheet = false;
+      };
 
       environment.ELECTRON_OZONE_PLATFORM_HINT = "auto";
 
